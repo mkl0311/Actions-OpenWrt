@@ -18,3 +18,7 @@
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
+
+# 强制修改默认分区大小为 512MB，防止 make defconfig 还原
+sed -i 's/CONFIG_TARGET_ROOTFS_PARTSIZE=160/CONFIG_TARGET_ROOTFS_PARTSIZE=512/g' .config
+sed -i 's/default 160/default 512/g' config/Config-images.in
