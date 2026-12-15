@@ -19,6 +19,11 @@
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
 
-# 强制修改默认分区大小为 512MB，防止 make defconfig 还原
-sed -i 's/CONFIG_TARGET_ROOTFS_PARTSIZE=160/CONFIG_TARGET_ROOTFS_PARTSIZE=512/g' .config
+# 1. 全局替换源码中所有默认的 160MB 分区大小为 512MB
 sed -i 's/default 160/default 512/g' config/Config-images.in
+sed -i 's/CONFIG_TARGET_ROOTFS_PARTSIZE=160/CONFIG_TARGET_ROOTFS_PARTSIZE=512/g' target/linux/rockchip/Makefile 2>/dev/null || true
+sed -i 's/ROOTFS_PARTSIZE:=160/ROOTFS_PARTSIZE:=512/g' target/linux/rockchip/Makefile 2>/dev/null || true
+
+# 2. 双保险：修改 .config（如果此时已生成）
+sed -i 's/CONFIG_TARGET_ROOTFS_PARTSIZE=160/CONFIG_TARGET_ROOTFS_PARTSIZE=512/g' .config 2>/dev/null || true
+sed -i 's/CONFIG_TARGET_ROOTFS_EXT4FS=y/# CONFIG_TARGET_ROOTFS_EXT4FS is not set/g' .config 2>/dev/null || true
