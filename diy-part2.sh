@@ -19,7 +19,3 @@ sed -i 's/192.168.1.1/10.0.0.1/g' package/base-files/files/bin/config_generate
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
-
-# 强行锁定所有 ext4 镜像生成大小为 512MB（防止任何板级默认配置覆盖）
-sed -i 's/make_ext4fs -L rootfs -l [^ ]*/make_ext4fs -L rootfs -l 512M/g' include/image.mk
-sed -i 's/default 160/default 512/g' config/Config-images.in
